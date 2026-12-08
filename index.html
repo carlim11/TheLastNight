@@ -1,3 +1,18 @@
+Nenhum selecionado 
+
+Pular para o conteúdo
+Como usar o E-mail de SEED com leitores de tela
+in:draft 
+Ativar as notificações na área de trabalho para o E-mail de SEED.
+   OK  Agora não(a)
+Conversas
+ 
+Regulamentos do programa
+Powered by Google
+Última atividade da conta: há 3 horas
+Detalhes
+THE_LAST_LIGHT_bosses_atualizados.html
+100%
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -531,9 +546,9 @@ function currentObjective(){
  }
  if(cureFound)return "Leve a cura aos sobreviventes.";
  if(levelStage===4)return "Explore o laboratório e derrote o último infectado para recuperar a cura.";
- if(boss?.composite)return `Enfrente O Enxame: ${boss.hitsLeft||0} partes restantes. Sobreviva aos zumbis libertados.`;
+ if(boss)return boss.superZombie?"Derrote o Super Zumbi, a forma infectada do Colosso.":"Enfrente o Colosso Humano na fortaleza.";
  if(hordeKills<8)return `Proteja o acampamento com Jorgin (${hordeKills}/8).`;
- return "Enfrente a criatura final e descubra o segredo da cura.";
+ return "Enfrente o Colosso Humano e descubra o que a infecção esconde.";
 }
 
 function phaseCutsceneData(n){
@@ -611,7 +626,7 @@ function showLevelSelect(){
  const stages=[
   ["01","A CASA","Comece com um pedaço de madeira e sobreviva aos zumbis.","#7b6048"],
   ["02","ACAMPAMENTO","Reencontre seu irmão Jorgin e protejam os sobreviventes.","#456b4c"],
-  ["03","A FORTALEZA","Enfrente o chefe e a criatura da praga.","#713d46"],
+  ["03","A FORTALEZA","Enfrente o Colosso Humano e depois sua forma de Super Zumbi.","#713d46"],
   ["04","A CURA","Explore o laboratório e encontre a amostra.","#587c78"]
  ];
  const cards=stages.map((a,i)=>{
@@ -624,7 +639,7 @@ function showLevelSelect(){
 function resumeSavedPhase(){pendingPhase=0;state="playing";hideScreen();ui.message.textContent="Jornada retomada a partir da fase salva.";saveGame();}
 function selectStageInfo(n){
  const names=["","A CASA","ACAMPAMENTO","A FORTALEZA","A CURA"];
- const desc=["","Arthur enfrenta os primeiros zumbis dentro de casa. Ao derrotar o último, desbloqueia a espada.","No acampamento, Arthur reencontra seu irmão Jorgin e os dois protegem os sobreviventes.","A fortaleza tomada pelos zumbis, onde os irmãos enfrentam o chefe.","O laboratório subterrâneo que guarda a cura."];
+ const desc=["","Arthur enfrenta os primeiros zumbis dentro de casa. Ao derrotar o último, desbloqueia a espada.","No acampamento, Arthur reencontra seu irmão Jorgin e os dois protegem os sobreviventes.","A fortaleza tomada pelos zumbis, onde os irmãos enfrentam o Colosso Humano e sua transformação em Super Zumbi.","O laboratório subterrâneo que guarda a cura."];
  const savedStartPhase=pendingPhase>0?Math.min(4,pendingPhase+1):levelStage;
  const canStart=n===savedStartPhase;
  const action=pendingPhase>0?`continueAfterPhase(${pendingPhase})`:'resumeSavedPhase()';
@@ -689,7 +704,7 @@ function updateHud(){
  ui.defense.textContent=player.defending?"Defesa: ativa":"Defesa: pronta";
  ui.abilityHud=document.getElementById("abilityHud");if(ui.abilityHud)ui.abilityHud.textContent=abilityCooldown>0?`Habilidade: ${Math.ceil(abilityCooldown/60)}s`:"Habilidade: pronta";
  ui.difficulty.textContent=`Dificuldade: ${difficultySettings[difficulty].label}`;
- const waveEl=document.getElementById("waveHud");if(waveEl){const labels={part1_survival:"FASE 1/4 · A CASA",part1_after_bjorn:"CAPÍTULO I · BJORN RESGATADO",part1_boss:"CAPÍTULO I · CHEFE",part1_reunion:"CAPÍTULO I · REENCONTRO",part2_horde:`FASE 2/4 · ACAMPAMENTO · ONDA ${waveNumber}/2`,part2_boss:"FASE 3/4 · O CHEFE",part2_final_boss:"FASE 3/4 · O ENXAME",part2_cure:"FASE 4/4 · A CURA"};waveEl.textContent=labels[getStoryPhase()]||"MODO HISTÓRIA";}
+ const waveEl=document.getElementById("waveHud");if(waveEl){const labels={part1_survival:"FASE 1/4 · A CASA",part1_after_bjorn:"CAPÍTULO I · BJORN RESGATADO",part1_boss:"CAPÍTULO I · CHEFE",part1_reunion:"CAPÍTULO I · REENCONTRO",part2_horde:`FASE 2/4 · ACAMPAMENTO · ONDA ${waveNumber}/2`,part2_boss:"FASE 3/4 · O CHEFE",part2_final_boss:"FASE 3/4 · SUPER ZUMBI",part2_cure:"FASE 4/4 · A CURA"};waveEl.textContent=labels[getStoryPhase()]||"MODO HISTÓRIA";}
  ui.kills.textContent=secondPart?`Acampamento: ${hordeKills}/8`:`Casa: ${kills}/10`;
  ui.boss.textContent=boss?(boss.hp>0?`${boss.name||"Zumbi Alfa"}: ${Math.ceil(boss.hp)}/${boss.maxHp}`:"Chefe: Derrotado"):(secondPart?(bossStage===0?"Chefe: aguardando a horda":"Chefe: preparando próxima batalha"):"Chefe: Não apareceu");
  ui.ally.textContent=brother?"Jorgin: ao seu lado":secondPart?"Jorgin: procurando":"Jorgin: ainda não encontrado";
@@ -727,6 +742,23 @@ function drawPerson(x,y,kind="arthur",scale=1){
   rect(-7,-18,4,4,"#f1d75b");rect(3,-18,4,4,"#f1d75b");rect(-4,-10,9,3,"#4c2828");
   rect(-12,7,9,8,"#292b29");rect(3,7,9,8,"#292b29");
   rect(-13,0,5,5,"#8f3938");
+ }else if(kind==="giant"){
+  // O primeiro chefe: um humano enorme, ainda vivo e sem sinais de infecção.
+  rect(-24,-14,48,46,"#594538");rect(-31,-8,14,34,"#75583f");rect(17,-8,14,34,"#75583f");
+  rect(-19,-47,38,34,"#c99570");rect(-24,-54,48,13,"#392c28");
+  rect(-15,-35,8,6,"#292323");rect(7,-35,8,6,"#292323");rect(-9,-20,18,5,"#70413a");
+  rect(-24,-5,48,10,"#9a7950");rect(-9,0,18,12,"#40352d");
+  rect(-23,29,17,17,"#292a2c");rect(6,29,17,17,"#292a2c");
+  rect(-31,-10,12,17,"#8a6548");rect(19,-10,12,17,"#8a6548");
+ }else if(kind==="superzombie"){
+  // O mesmo gigante após a infecção: pele esverdeada, veias e armadura rompida.
+  rect(-25,-14,50,47,"#293d32");rect(-32,-7,15,34,"#344c3b");rect(17,-7,15,34,"#344c3b");
+  rect(-20,-48,40,35,"#718b5e");rect(-25,-55,50,13,"#29362d");
+  rect(-15,-35,9,7,"#f4d34e");rect(7,-35,9,7,"#f4d34e");rect(-10,-19,21,6,"#4a2427");
+  rect(-28,-7,56,13,"#202c29");rect(-9,0,18,12,"#5b3930");
+  rect(-25,30,18,18,"#202626");rect(7,30,18,18,"#202626");
+  rect(-33,-12,13,19,"#8b493d");rect(20,-12,13,19,"#8b493d");
+  rect(-18,-4,7,20,"#9d3e3d");rect(12,-28,6,18,"#a8423e");
  }else if(kind==="bjorn"){
   rect(-13,-8,26,26,"#80603b");rect(-16,-2,6,18,"#60482f");rect(10,-2,6,18,"#60482f");
   rect(-10,-25,20,18,"#c9956d");rect(-12,-29,24,8,"#50362b");
@@ -1090,7 +1122,11 @@ function update(){
  for(const shot of bossShots){shot.x+=shot.vx;shot.y+=shot.vy;shot.life--;if(shot.life>0&&Math.hypot(player.x-shot.x,player.y-shot.y)<shot.r+13){hurt(shot.damage);shot.life=0;burst(shot.x,shot.y,"#c17be8");}}
  bossShots=bossShots.filter(s=>s.life>0&&s.x>-40&&s.x<W+40&&s.y>-40&&s.y<H+40);
  if(boss&&boss.hp<=0&&!crate){
-  if(secondPart){const defeatedStage=bossStage;createBossDeath(boss);boss=null;gainXP(defeatedStage===1?350:600);weaponLevel++;player.potions=Math.min(5,player.potions+2);tone(110,.45,"triangle",.06);burst(player.x,player.y,"#e4c77a");if(defeatedStage===1){bossStage=2;part2Timer=100;bossShots=[];ui.message.textContent="O Carrasco caiu! A criatura formada por centenas de corpos está chegando...";saveGame();}else{compositeBossDefeated=true;bossShots=[];ui.message.textContent="O Enxame desabou! Os zumbis que o formavam ainda precisam ser derrotados.";if(zombies.length===0){ui.message.textContent="O caminho até o laboratório está livre. Preparem-se para procurar a cura.";}saveGame();}}
+  if(secondPart){const defeatedStage=bossStage;bossShots=[];if(defeatedStage===1){
+   // Ele desmaia, mas permanece vivo. A mordida e a mutação são mostradas na cutscene.
+   const fallenX=boss.x,fallenY=boss.y;boss=null;bossStage=1;gainXP(300);weaponLevel++;player.potions=Math.min(5,player.potions+1);tone(92,.55,"triangle",.055);burst(fallenX,fallenY,"#b88b62");state="bossTransform";
+   showScreen("O COLOSSO NÃO MORREU", "<p>O gigante cai de joelhos. Arthur percebe que ele ainda está respirando e decide não acabar com sua vida.</p><p>Um zumbi surge por trás e o morde. O homem tenta se levantar, mas a infecção começa a se espalhar. Sua pele muda, seus olhos brilham e seu corpo cresce ainda mais.</p><p><b>O COLOSSO FOI INFECTADO.</b> Ele se levanta novamente, agora como um Super Zumbi.</p>", '<button onclick="beginSuperBossTransformation()">ENFRENTAR O SUPER ZUMBI</button>');
+  }else{createBossDeath(boss);boss=null;gainXP(600);weaponLevel++;player.potions=Math.min(5,player.potions+2);tone(110,.45,"triangle",.06);burst(player.x,player.y,"#e4c77a");compositeBossDefeated=true;bossShots=[];ui.message.textContent="O Super Zumbi foi derrotado! O caminho até o laboratório está livre.";saveGame();}}
   else{createBossDeath(boss);gainXP(250);weaponLevel++;player.potions=Math.min(5,player.potions+2);tone(110,.45,"triangle",.06);crate={x:boss.x,y:boss.y-8,opened:false};bossShots=[];burst(crate.x,crate.y,"#e4c77a");ui.message.textContent="O Zumbi Alfa caiu! Uma caixa está presa à sua armadura. Aproxime-se e pressione E.";saveGame();}
  }
  if(secondPart&&brother&&state==="playing"){
@@ -1100,7 +1136,7 @@ function update(){
   if(target){const d=dist(brother,target);if(d>34){brother.x+=(target.x-brother.x)/d*1.55;brother.y+=(target.y-brother.y)/d*1.55;}else if(brother.cool<=0){if(target===boss)damageBoss(target,24);else target.hp-=32;target.flash=5;brother.cool=48;burst(target.x,target.y,"#8bd5e8");tone(260,.07,"triangle",.018);}}
   else{const d=dist(brother,player);if(d>62){brother.x+=(player.x-brother.x)/d*1.35;brother.y+=(player.y-brother.y)/d*1.35;}}
  }
- if(secondPart&&bossStage===2&&part2Timer>0){part2Timer--;if(part2Timer===0){levelStage=3;startPart2Boss(2);}}
+
  for(const p of particles){p.x+=p.dx;p.y+=p.dy;p.life--;}particles=particles.filter(p=>p.life>0);updateDeathEffects();
  if(player.hp<=0){state="gameover";ui.message.textContent="Arthur caiu. A cidade ainda precisa de você.";showScreen("VOCÊ FOI DERROTADO","A horda venceu desta vez. Ajuste sua estratégia e tente novamente.",
  '<button onclick="restartGame()">TENTAR NOVAMENTE</button><button onclick="showMainMenu()">MENU PRINCIPAL</button>');}
@@ -1182,9 +1218,9 @@ function drawGame(){
  
  if(secondPart&&brother){drawPerson(brother.x,brother.y,"jorgin",1.18);text("JORGIN",brother.x,brother.y-35,13,"#9de4f2");}
  for(const z of zombies){drawPerson(z.x,z.y,"zombie",z.type==="brute"?1.22:z.type==="runner"?.88:z.type==="carrier"?1.28:1);if(z.type==="carrier"){ctx.save();ctx.strokeStyle="#e6d58b";ctx.lineWidth=3;ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(z.x,z.y-8,25+Math.sin(ambientTime*.12)*4,0,Math.PI*2);ctx.stroke();ctx.restore();text("?",z.x,z.y-39,18,"#f5e6a8");}if(z.type!=="normal"){rect(z.x-14,z.y-31,28,3,"#171717");rect(z.x-14,z.y-31,28*Math.max(0,z.hp/z.maxHp),3,z.type==="brute"?"#b45c45":"#d7c36c");}if(z.flash>0){ctx.strokeStyle="#fff";ctx.strokeRect(z.x-14,z.y-25,28,34);}}
- if(boss&&boss.hp>0){if(boss.telegraph>0){ctx.save();ctx.strokeStyle="#ff9a62";ctx.globalAlpha=.45+Math.sin(ambientTime*.8)*.25;ctx.lineWidth=5;ctx.beginPath();ctx.arc(boss.x,boss.y,58+(24-boss.telegraph)*1.1,0,Math.PI*2);ctx.stroke();ctx.restore();}if(boss.composite){drawPerson(boss.x-24,boss.y+7,"zombie",1.85);drawPerson(boss.x+23,boss.y+8,"zombie",1.85);drawPerson(boss.x,boss.y-23,"zombie",2.0);drawPerson(boss.x,boss.y+30,"zombie",1.55);ctx.save();ctx.strokeStyle="#a7c59b";ctx.globalAlpha=.55;ctx.lineWidth=5;ctx.beginPath();ctx.arc(boss.x,boss.y,68+Math.sin(ambientTime*.08)*5,0,Math.PI*2);ctx.stroke();ctx.restore();}else drawPerson(boss.x,boss.y,"zombie",2.0);rect(boss.x-40,boss.y-48,80,7,"#171717");rect(boss.x-40,boss.y-48,80*boss.hp/boss.maxHp,7,"#b02b52");text(boss.name||"ZUMBI ALFA",boss.x,boss.y-57,14,"#f1c77b");
-  // caixa amarrada às costas do chefe
-  rect(boss.x-35,boss.y+23,30,25,"#79502e");ctx.strokeStyle="#d5b77d";ctx.lineWidth=3;ctx.strokeRect(boss.x-35,boss.y+23,30,25);ctx.beginPath();ctx.moveTo(boss.x-35,boss.y+35);ctx.lineTo(boss.x-5,boss.y+35);ctx.stroke();
+ if(boss&&boss.hp>0){if(boss.telegraph>0){ctx.save();ctx.strokeStyle="#ff9a62";ctx.globalAlpha=.45+Math.sin(ambientTime*.8)*.25;ctx.lineWidth=5;ctx.beginPath();ctx.arc(boss.x,boss.y,58+(24-boss.telegraph)*1.1,0,Math.PI*2);ctx.stroke();ctx.restore();}if(boss.superZombie){drawPerson(boss.x,boss.y,"superzombie",2.75);ctx.save();ctx.strokeStyle="#9ac66d";ctx.globalAlpha=.45+Math.sin(ambientTime*.12)*.15;ctx.lineWidth=6;ctx.beginPath();ctx.arc(boss.x,boss.y,88+Math.sin(ambientTime*.08)*7,0,Math.PI*2);ctx.stroke();ctx.restore();}else if(bossStage===1){drawPerson(boss.x,boss.y,"giant",2.55);}else if(boss.composite){drawPerson(boss.x-24,boss.y+7,"zombie",1.85);drawPerson(boss.x+23,boss.y+8,"zombie",1.85);drawPerson(boss.x,boss.y-23,"zombie",2.0);drawPerson(boss.x,boss.y+30,"zombie",1.55);}else drawPerson(boss.x,boss.y,"zombie",2.0);rect(boss.x-40,boss.y-48,80,7,"#171717");rect(boss.x-40,boss.y-48,80*boss.hp/boss.maxHp,7,"#b02b52");text(boss.name||"ZUMBI ALFA",boss.x,boss.y-57,14,"#f1c77b");
+  // A caixa pertence apenas ao antigo Zumbi Alfa; não aparece nos dois novos chefes.
+  if(!boss.superZombie&&bossStage!==1){rect(boss.x-35,boss.y+23,30,25,"#79502e");ctx.strokeStyle="#d5b77d";ctx.lineWidth=3;ctx.strokeRect(boss.x-35,boss.y+23,30,25);ctx.beginPath();ctx.moveTo(boss.x-35,boss.y+35);ctx.lineTo(boss.x-5,boss.y+35);ctx.stroke();}
  }
  if(boss&&boss.hp>0&&boss.rangedWindup>0&&boss.rangedAim){ctx.save();ctx.strokeStyle="#c78be8";ctx.globalAlpha=.25+.35*Math.sin(ambientTime*.7);ctx.lineWidth=3;ctx.setLineDash([9,8]);ctx.beginPath();ctx.moveTo(boss.x,boss.y);ctx.lineTo(boss.rangedAim.x,boss.rangedAim.y);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
  for(const shot of bossShots){ctx.save();const glow=ctx.createRadialGradient(shot.x,shot.y,2,shot.x,shot.y,shot.r*2.8);glow.addColorStop(0,"#fff0ff");glow.addColorStop(.28,"#d99aff");glow.addColorStop(1,"rgba(116,38,160,0)");ctx.fillStyle=glow;ctx.beginPath();ctx.arc(shot.x,shot.y,shot.r*2.8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#c36be8";ctx.beginPath();ctx.arc(shot.x,shot.y,shot.r,0,Math.PI*2);ctx.fill();ctx.restore();}
@@ -1207,10 +1243,16 @@ function drawGame(){
 function startPart2Boss(stage){
  const cfg=difficultySettings[difficulty],isFinal=stage===2;
  bossStage=stage;
- const hp=Math.round(cfg.bossHp*(isFinal?2.15:1.45));
- boss={x:790,y:300,hp:isFinal?hp:hp,maxHp:isFinal?hp:hp,speed:cfg.bossSpeed*(isFinal?1.18:1.05),cool:0,flash:0,rangedCooldown:isFinal?80:100,rangedWindup:0,phase:1,name:isFinal?"O ENXAME — A CARNE DA PRAGA":"O CARRASCO",composite:isFinal,hitsLeft:isFinal?8:0,releasedCount:0};
- ui.message.textContent=isFinal?"O ENXAME: uma criatura colossal formada por zumbis bloqueia o caminho! Cada golpe pode libertar mais um deles!":"O CARRASCO apareceu! Os irmãos precisam lutar lado a lado!";
- tone(isFinal?48:62,.9,"sawtooth",.06);burst(boss.x,boss.y,isFinal?"#d84b65":"#a34cff");
+ const hp=Math.round(cfg.bossHp*(isFinal?2.65:1.65));
+ boss={x:790,y:300,hp,maxHp:hp,speed:cfg.bossSpeed*(isFinal?1.28:0.92),cool:0,flash:0,rangedCooldown:isFinal?72:145,rangedWindup:0,phase:1,name:isFinal?"O COLOSSO — SUPER ZUMBI":"O COLOSSO HUMANO",composite:false,superZombie:isFinal,hitsLeft:0,releasedCount:0};
+ ui.message.textContent=isFinal?"O COLOSSO voltou como um SUPER ZUMBI! Ele está mais forte, rápido e perigoso.":"O Colosso Humano bloqueia a fortaleza! Derrote-o, mas ele ainda não está morto.";
+ tone(isFinal?42:74,.9,"sawtooth",.06);burst(boss.x,boss.y,isFinal?"#79a34e":"#b88b62");
+}
+function beginSuperBossTransformation(){
+ hideScreen();state="playing";levelStage=3;bossShots=[];boss=null;
+ startPart2Boss(2);waveBanner=100;
+ ui.message.textContent="A infecção tomou conta do Colosso. O SUPER ZUMBI despertou!";
+ saveGame();updateHud();
 }
 function beginPart2(){
  secondPart=true;levelStage=2;maxUnlockedStage=Math.max(2,maxUnlockedStage);compositeBossDefeated=false;cureCarrierSpawned=false;cureFound=false;brother={x:player.x-55,y:player.y+20,cool:0};hordeKills=0;waveNumber=1;waveBanner=110;bossStage=0;boss=null;bossShots=[];crate=null;zombies=[];kills=0;part2Timer=0;
