@@ -1,24 +1,9 @@
-Nenhum selecionado 
-
-Pular para o conteúdo
-Como usar o E-mail de SEED com leitores de tela
-in:draft 
-Ativar as notificações na área de trabalho para o E-mail de SEED.
-   OK  Agora não(a)
-Conversas
- 
-Regulamentos do programa
-Powered by Google
-Última atividade da conta: há 3 horas
-Detalhes
-THE_LAST_LIGHT_bosses_atualizados.html
-100%
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>THE LAST LIGHT — A Queda de Ragnar</title>
+<title>THE LAST LIGHT — O Reencontro</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26313a 0%,#10131a 70%);color:#eee;font-family:Georgia,serif;text-align:center}
 h1{color:#e3c77d;letter-spacing:5px;margin:16px 8px 8px;font-size:clamp(22px,4vw,34px)}
@@ -633,7 +618,7 @@ function showLevelSelect(){
   const n=i+1,unlocked=n<=maxUnlockedStage,done=n<=pendingPhase||n<levelStage||(n===4&&cureFound);
   return `<button class="stageTile ${unlocked?'unlocked':'locked'} ${done?'completed':''}" ${unlocked?`onclick="selectStageInfo(${n})"`:'disabled'}><span class="stageNumber">${a[0]}</span><b>${a[1]}</b><small>${done?'CONCLUÍDA':unlocked?(n===levelStage?'EM ANDAMENTO':'DESBLOQUEADA'):'BLOQUEADA'}</small><i style="--tile:${a[3]}"></i></button>`;
  }).join('');
- showScreen("SELEÇÃO DE FASES",`<p class="stageIntro">Quatro locais da jornada de Arthur. Conclua uma fase para liberar a próxima.</p><div class="stageGrid">${cards}</div><p class="stageFoot">PROGRESSO: ${Math.min(4,Math.max(1,maxUnlockedStage))}/4 fases desbloqueadas</p>`,
+ showScreen("SELEÇÃO DE FASES",`<p class="stageIntro">Cinco locais da jornada de Arthur e Jorgin. Conclua uma fase para liberar a próxima.</p><div class="stageGrid">${cards}</div><p class="stageFoot">PROGRESSO: ${Math.min(4,Math.max(1,maxUnlockedStage))}/4 fases desbloqueadas</p>`,
  `<button onclick="${state==='phasecomplete'?'showMainMenu()':'resumeGame()'}">VOLTAR</button><button onclick="showStoryJournal()">DIÁRIO</button>`);
 }
 function resumeSavedPhase(){pendingPhase=0;state="playing";hideScreen();ui.message.textContent="Jornada retomada a partir da fase salva.";saveGame();}
@@ -1099,12 +1084,12 @@ function update(){
   if(z.cool>0)z.cool--;if(z.flash>0)z.flash--;
  }
  let dead=zombies.filter(z=>z.hp<=0).length;
- if(dead>0){const deadNow=zombies.filter(z=>z.hp<=0);for(const z of deadNow)createZombieDeath(z);for(let i=0;i<dead;i++)zombieGroan();const carrierKilled=deadNow.some(z=>z.type==="carrier");const gained=deadNow.reduce((sum,z)=>sum+(z.type==="brute"?45:z.type==="runner"?30:z.type==="carrier"?120:20),0);kills+=dead;if(secondPart&&!compositeBossDefeated)hordeKills+=dead;gainXP(gained);zombies=zombies.filter(z=>z.hp>0);if(carrierKilled){cureFound=true;state="cureending";levelStage=4;maxUnlockedStage=4;player.x=480;player.y=470;bossShots=[];saveGame();showPhaseComplete(4);}if(!secondPart&&kills<10&&zombies.length<5)spawnZombies(Math.min(3,10-kills));if(secondPart&&!compositeBossDefeated&&hordeKills<8&&zombies.length<7){const before=waveNumber;waveNumber=Math.min(2,1+Math.floor(hordeKills/4));if(waveNumber>before){waveBanner=100;ui.message.textContent=`ONDA ${waveNumber}! A horda está aumentando.`;}spawnZombies(Math.min(4,8-hordeKills-zombies.length));}if(secondPart&&compositeBossDefeated&&!cureCarrierSpawned&&zombies.length===0&&!carrierKilled&&state==="playing"){
+ if(dead>0){const deadNow=zombies.filter(z=>z.hp<=0);for(const z of deadNow)createZombieDeath(z);for(let i=0;i<dead;i++)zombieGroan();const carrierKilled=deadNow.some(z=>z.type==="carrier");const gained=deadNow.reduce((sum,z)=>sum+(z.type==="brute"?45:z.type==="runner"?30:z.type==="carrier"?120:20),0);kills+=dead;if(secondPart&&!compositeBossDefeated)hordeKills+=dead;gainXP(gained);zombies=zombies.filter(z=>z.hp>0);if(carrierKilled){cureFound=true;state="cureending";levelStage=5;maxUnlockedStage=5;player.x=480;player.y=470;bossShots=[];saveGame();showPhaseComplete(5);}if(!secondPart&&kills<10&&zombies.length<5)spawnZombies(Math.min(3,10-kills));if(secondPart&&!compositeBossDefeated&&hordeKills<8&&zombies.length<7){const before=waveNumber;waveNumber=Math.min(2,1+Math.floor(hordeKills/4));if(waveNumber>before){waveBanner=100;ui.message.textContent=`ONDA ${waveNumber}! A horda está aumentando.`;}spawnZombies(Math.min(4,8-hordeKills-zombies.length));}if(secondPart&&compositeBossDefeated&&!cureCarrierSpawned&&zombies.length===0&&!carrierKilled&&state==="playing"){
   showPhaseComplete(3);
  }}
- if(secondPart&&compositeBossDefeated&&!cureCarrierSpawned&&zombies.length===0&&!boss&&state==="playing"){showPhaseComplete(3);}
+ if(secondPart&&compositeBossDefeated&&!cureCarrierSpawned&&zombies.length===0&&!boss&&state==="playing"){showPhaseComplete(4);}
  if(!secondPart&&kills>=10&&!weaponUnlocked&&!boss){weaponUnlocked=true;maxUnlockedStage=2;ui.message.textContent="ESPADA DESBLOQUEADA! Arthur encontrou uma espada guardada na casa. A madeira já não será sua única defesa.";tone(620,.35,"triangle",.05);saveGame();showPhaseComplete(1);}
- if(secondPart&&hordeKills>=8&&bossStage===0&&!boss&&state==="playing"){showPhaseComplete(2);}
+ if(secondPart&&hordeKills>=8&&bossStage===0&&!boss&&state==="playing"&&levelStage===2){showPhaseComplete(2);}
  if(boss&&boss.hp>0){
   const d=dist(player,boss),ratio=boss.hp/boss.maxHp;
   boss.phase=ratio<=.30?3:ratio<=.65?2:1;
@@ -1122,11 +1107,12 @@ function update(){
  for(const shot of bossShots){shot.x+=shot.vx;shot.y+=shot.vy;shot.life--;if(shot.life>0&&Math.hypot(player.x-shot.x,player.y-shot.y)<shot.r+13){hurt(shot.damage);shot.life=0;burst(shot.x,shot.y,"#c17be8");}}
  bossShots=bossShots.filter(s=>s.life>0&&s.x>-40&&s.x<W+40&&s.y>-40&&s.y<H+40);
  if(boss&&boss.hp<=0&&!crate){
-  if(secondPart){const defeatedStage=bossStage;bossShots=[];if(defeatedStage===1){
-   // Ele desmaia, mas permanece vivo. A mordida e a mutação são mostradas na cutscene.
+  if(secondPart){const defeatedStage=bossStage;bossShots=[];if(levelStage===3){
+   const bx=boss.x,by=boss.y;createBossDeath(boss);boss=null;gainXP(450);weaponLevel++;player.potions=Math.min(5,player.potions+1);crate={x:bx,y:by-8,opened:false};bossStage=3;ui.message.textContent="LORDE RAGNAR caiu! Aproxime-se da caixa e pressione E para encontrar Jorgin.";saveGame();
+  }else if(defeatedStage===1){
    const fallenX=boss.x,fallenY=boss.y;boss=null;bossStage=1;gainXP(300);weaponLevel++;player.potions=Math.min(5,player.potions+1);tone(92,.55,"triangle",.055);burst(fallenX,fallenY,"#b88b62");state="bossTransform";
-   showScreen("O COLOSSO NÃO MORREU", "<p>O gigante cai de joelhos. Arthur percebe que ele ainda está respirando e decide não acabar com sua vida.</p><p>Um zumbi surge por trás e o morde. O homem tenta se levantar, mas a infecção começa a se espalhar. Sua pele muda, seus olhos brilham e seu corpo cresce ainda mais.</p><p><b>O COLOSSO FOI INFECTADO.</b> Ele se levanta novamente, agora como um Super Zumbi.</p>", '<button onclick="beginSuperBossTransformation()">ENFRENTAR O SUPER ZUMBI</button>');
-  }else{createBossDeath(boss);boss=null;gainXP(600);weaponLevel++;player.potions=Math.min(5,player.potions+2);tone(110,.45,"triangle",.06);burst(player.x,player.y,"#e4c77a");compositeBossDefeated=true;bossShots=[];ui.message.textContent="O Super Zumbi foi derrotado! O caminho até o laboratório está livre.";saveGame();}}
+   showScreen("O CARRASCO NÃO MORREU","<p>O primeiro chefe cai, mas a infecção ainda o mantém vivo.</p><p>Uma mutação violenta toma conta de seu corpo. Arthur e Jorgin percebem que a batalha ainda não terminou.</p><p><b>O REI DOS INFECTADOS DESPERTOU.</b></p>",'<button onclick="beginSuperBossTransformation()">ENFRENTAR O SEGUNDO CHEFE</button>');
+  }else{createBossDeath(boss);boss=null;gainXP(600);weaponLevel++;player.potions=Math.min(5,player.potions+2);tone(110,.45,"triangle",.06);burst(player.x,player.y,"#e4c77a");compositeBossDefeated=true;bossShots=[];ui.message.textContent="Os dois chefes foram derrotados! A passagem para o laboratório está livre.";saveGame();}}
   else{createBossDeath(boss);gainXP(250);weaponLevel++;player.potions=Math.min(5,player.potions+2);tone(110,.45,"triangle",.06);crate={x:boss.x,y:boss.y-8,opened:false};bossShots=[];burst(crate.x,crate.y,"#e4c77a");ui.message.textContent="O Zumbi Alfa caiu! Uma caixa está presa à sua armadura. Aproxime-se e pressione E.";saveGame();}
  }
  if(secondPart&&brother&&state==="playing"){
@@ -1418,7 +1404,7 @@ function storyInfo(){
   part2_boss:['FASE 3/4 — A FORTALEZA','Arthur e Jorgin enfrentam o chefe dos zumbis na fortaleza.'],
   part2_final_boss:['FASE 3/4 — O CHEFE FINAL','Derrote a criatura formada por zumbis e abra caminho até o laboratório da cura.'],
  };
- if(cureFound||state==='finished')return ['FASE 4/4 — A CURA','Encontre a amostra escondida e leve a esperança de volta aos sobreviventes.'];
+ if(cureFound||state==='finished')return ['FASE 5/5 — A CURA','Encontre a amostra escondida e leve a esperança de volta aos sobreviventes.'];
  return map[phase]||['A JORNADA','Continue explorando para descobrir o próximo objetivo.'];
 }
 function updateQuestHud(){const [c,o]=storyInfo();document.getElementById('questChapter').textContent=c;document.getElementById('questObjective').textContent=o;questHud.style.display=['playing','paused'].includes(state)?'block':'none';}
@@ -1545,6 +1531,272 @@ window.addEventListener('keydown',e=>{
 
 // Ajusta o analógico ao seu centro também após o primeiro toque (sem deslocamento acumulado).
 stickKnob.style.transform='translate(-50%,-50%)';
+
+
+/* === THE LAST LIGHT — CAMPANHA REESCRITA (5 FASES) === */
+const campaignFiveStages = [
+ ["01","O ORFANATO","A infância de Arthur, a perda dos pais e o ataque ao orfanato.","#78604b"],
+ ["02","A CIDADE EM RUÍNAS","Arthur atravessa as ruas tomadas pela praga e ajuda Bjorn.","#596b50"],
+ ["03","A FORTALEZA DE RAGNAR","Arthur enfrenta Lorde Ragnar e finalmente encontra Jorgin.","#713d46"],
+ ["04","IRMÃOS EM GUERRA","Arthur e Jorgin lutam juntos contra uma horda e dois chefes.","#8a633d"],
+ ["05","A CURA","Os irmãos chegam ao laboratório e tentam salvar o que restou da humanidade.","#587c78"]
+];
+
+drawCurrentLevelMap = function(){
+ const tile=(x,y,w,h,c)=>rect(x,y,w,h,c);
+ if(levelStage===1){
+  tile(0,0,W,H,"#302e2c");
+  for(let y=0;y<H;y+=38)for(let x=0;x<W;x+=38)tile(x+1,y+1,35,35,((x+y)/38)%2?"#514b43":"#46413c");
+  tile(0,0,W,42,"#17191c");tile(0,0,35,H,"#17191c");tile(925,0,35,H,"#17191c");
+  // camas, armários, mesas e colchões do orfanato
+  for(const [x,y] of [[85,90],[85,390],[690,90],[690,390]]){
+   tile(x,y,150,70,"#604d3c");tile(x+8,y+8,134,54,"#9a8b76");tile(x+12,y+12,42,45,"#d0c3a8");tile(x+58,y+12,70,45,"#59666a");
+  }
+  tile(365,90,220,60,"#66513d");tile(375,100,200,40,"#a18b6e");
+  tile(390,475,180,55,"#3c3028");tile(410,465,140,20,"#6f5740");
+  tile(835,245,65,130,"#171c20");tile(846,255,44,110,"#8d6944");
+  text("ORFANATO — FEVEREIRO DE 2030",480,28,16,"#ead5a6");
+ }else if(levelStage===2){
+  tile(0,0,W,H,"#293b35");
+  for(let i=0;i<18;i++){const x=(i*173)%W,y=(i*97)%H;tile(x,y,38,18,"#4b4b42");tile(x+8,y-8,18,9,"#626158");}
+  ctx.fillStyle="#66543e";ctx.beginPath();ctx.moveTo(0,245);ctx.lineTo(960,215);ctx.lineTo(960,420);ctx.lineTo(0,450);ctx.closePath();ctx.fill();
+  for(let i=0;i<6;i++){const x=50+i*165;tile(x,90,90,105,"#454443");tile(x+12,102,66,75,"#222b2c");tile(x+18,108,52,62,"#66706b");}
+  tile(120,475,185,12,"#3c3027");tile(650,465,220,14,"#3c3027");
+  text("VALedouro — BAIRRO ABANDONADO",480,28,16,"#ead5a6");
+ }else if(levelStage===3){
+  tile(0,0,W,H,"#28272d");
+  for(let y=0;y<H;y+=44)for(let x=0;x<W;x+=64)tile(x+2,y+2,60,40,((x/64+y/44)%2)?"#4a4547":"#39383e");
+  tile(0,0,W,65,"#17171d");tile(0,H-55,W,55,"#17171d");
+  for(let x=35;x<W;x+=145){tile(x,55,24,165,"#25242a");tile(x+24,55,8,165,"#77645c");tile(x-18,210,62,15,"#1b1b20");}
+  tile(395,0,170,52,"#111820");tile(420,0,120,46,"#673b42");
+  const g=ctx.createRadialGradient(480,290,5,480,290,250);g.addColorStop(0,"rgba(170,45,54,.28)");g.addColorStop(1,"rgba(170,45,54,0)");ctx.fillStyle=g;ctx.fillRect(220,35,520,500);
+  text("FORTALEZA DE LORDE RAGNAR",480,30,16,"#e0b6a0");
+ }else if(levelStage===4){
+  tile(0,0,W,H,"#28342f");
+  for(let y=0;y<H;y+=48)for(let x=0;x<W;x+=48)tile(x+2,y+2,43,43,((x+y)/48)%2?"#354b3d":"#304239");
+  ctx.fillStyle="#66503a";ctx.beginPath();ctx.moveTo(0,245);ctx.lineTo(960,225);ctx.lineTo(960,420);ctx.lineTo(0,435);ctx.closePath();ctx.fill();
+  for(const x of [90,760]){tile(x,100,105,110,"#5c5143");tile(x+12,112,81,86,"#b49a70");}
+  tile(405,85,150,42,"#3c3933");tile(435,95,90,22,"#b08045");
+  for(let i=0;i<8;i++){const x=45+i*120;tile(x,485,45,8,"#4c3a2b");}
+  text("RUAS DE VALedouro — A ÚLTIMA HORDA",480,28,16,"#ead5a6");
+ }else{
+  tile(0,0,W,H,"#1c2c31");
+  for(let y=0;y<H;y+=48)for(let x=0;x<W;x+=48)tile(x+2,y+2,43,43,((x+y)/48)%2?"#29434a":"#243940");
+  tile(0,0,W,52,"#111c22");
+  for(const x of [55,725]){tile(x,75,185,145,"#394a4d");tile(x+10,85,165,125,"#6d8580");tile(x+20,95,145,105,"#263d43");}
+  for(let x=300;x<680;x+=95){tile(x,80,12,145,"#637b7b");tile(x+18,80,12,145,"#344f55");}
+  tile(400,350,160,90,"#4b5c5b");tile(420,365,120,58,"#1c2b30");tile(465,375,30,38,"#e7d48d");
+  const g=ctx.createRadialGradient(480,395,3,480,395,135);g.addColorStop(0,"rgba(236,220,145,.34)");g.addColorStop(1,"rgba(236,220,145,0)");ctx.fillStyle=g;ctx.fillRect(340,255,280,280);
+  text("LABORATÓRIO SUBTERRÂNEO",480,28,16,"#d9e5d2");
+ }
+ const v=ctx.createRadialGradient(480,300,170,480,300,620);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.34)");ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+};
+
+drawCinematic = function(){
+ levelStage=1;drawCurrentLevelMap();
+ if(scene===0){
+  drawPerson(370,370,"arthur",1.45);drawPerson(515,370,"jorgin",1.2);
+  text("2025 — UMA FAMÍLIA FELIZ",480,65,29,"#e8c77c");
+  panel("ANTES DA ESCURIDÃO",["Arthur tinha apenas 10 anos e vivia feliz com seus pais e seu irmão mais novo, Jorge, carinhosamente chamado de Jorgin.","A vida da família era simples e tranquila. Tudo parecia estar no lugar."]);
+ }else if(scene===1){
+  drawPerson(370,370,"arthur",1.5);drawPerson(515,370,"jorgin",1.2);
+  text("AGOSTO DE 2027",480,65,30,"#d8c49a");
+  panel("A PERDA DOS PAIS",["Um acidente de carro tirou a vida dos pais dos irmãos.","Arthur e Jorgin foram enviados a um orfanato. As outras crianças não os receberam bem e as brigas se tornaram parte da rotina.","Arthur passou a proteger Jorgin. Usando um cabo de vassoura como espada, aprendeu a lutar mesmo em desvantagem."]);
+ }else if(scene===2){
+  drawPerson(480,380,"arthur",1.6);drawPerson(720,380,"zombie",1.1);
+  text("FINAL DE 2029 — O SURTO",480,65,30,"#d85d53");
+  panel("O MUNDO CAIU",["Um surto zumbi se espalhou pelo mundo. Cidades inteiras foram tomadas e o orfanato deixou de ser um lugar seguro.","Arthur continuou protegendo Jorgin, sem imaginar que uma ameaça humana estava prestes a separá-los."]);
+ }else{
+  drawPerson(480,380,"arthur",1.6);
+  for(let i=0;i<5;i++)drawPerson(180+i*145,260,"zombie",.9);
+  text("FEVEREIRO DE 2030",480,65,30,"#d85d53");
+  panel("A INVASÃO AO ORFANATO",["Uma facção invadiu o orfanato e sequestrou todas as crianças. Arthur escapou ao se esconder em um buraco na parede.","Quando saiu, encontrou o lugar vazio. Jorgin havia sido levado.","Devastado, Arthur pegou uma viga de ferro caída e partiu em busca do irmão e dos responsáveis pelo sequestro."],"PRESSIONE ENTER PARA COMEÇAR");
+ }
+};
+
+phaseCutsceneData = function(n){
+ const data={
+  1:{title:"FASE 1 — O ORFANATO",pages:[["A PRIMEIRA NOITE","Arthur sobreviveu ao ataque, mas Jorgin foi levado. O orfanato está tomado por infectados e saqueadores."],["A ESPADA NA PEDRA","Ao atravessar o pátio, Arthur encontra uma espada antiga cravada em uma pedra. Ele segura o punho, reúne toda a força e a lâmina finalmente se solta. A arma parece escolhê-lo: uma luz dourada percorre o aço, como uma Excalibur renascida." ]],reward:"ESPADA DA ÚLTIMA LUZ",rewardDetail:"A espada substitui a viga de ferro e aumenta o alcance e o dano dos ataques."},
+  2:{title:"FASE 2 — A CIDADE EM RUÍNAS",pages:[["UM SOBREVIVENTE CHAMADO BJORN","Nas ruas de Valedouro, Arthur encontra Bjorn sendo perseguido por uma horda. Ele decide ajudá-lo a escapar."],["PISTAS DA FACÇÃO","Bjorn conta que viu os sequestradores levando crianças em direção à antiga fortaleza. Arthur segue os rastros, decidido a encontrar Jorgin." ]],reward:"CAMINHO PARA A FORTALEZA",rewardDetail:"Arthur descobre onde a facção levou as crianças. A fortaleza é o próximo destino."},
+  3:{title:"FASE 3 — O REENCONTRO",pages:[["LORDE RAGNAR","Na fortaleza, Arthur enfrenta Lorde Ragnar, o líder monstruoso que guarda os prisioneiros."],["JORGIN ESTÁ VIVO","Após a queda de Ragnar, Arthur encontra uma caixa presa aos destroços. Dentro dela está Jorgin, amarrado, assustado, mas vivo. Arthur rompe as cordas e abraça o irmão." ]],reward:"JORGIN RESGATADO",rewardDetail:"Jorgin passa a acompanhar Arthur e lutar ao seu lado na próxima fase."},
+  4:{title:"FASE 4 — LADO A LADO",pages:[["DOIS IRMÃOS, UMA BATALHA","Arthur e Jorgin deixam a fortaleza e encontram uma horda cercando os sobreviventes. Desta vez, Arthur não precisa lutar sozinho."],["DOIS GRANDES PERIGOS","Depois de resistirem à horda, os irmãos precisam derrotar dois chefes que lideram os infectados. A vitória abre caminho para o laboratório." ]],reward:"A PASSAGEM PARA O LABORATÓRIO",rewardDetail:"Os dois chefes foram derrotados. Os irmãos encontram coordenadas de um laboratório que pode guardar a cura."},
+  5:{title:"FASE 5 — A CURA",pages:[["A ÚLTIMA ESPERANÇA","Arthur e Jorgin chegam ao laboratório subterrâneo. Um infectado especial protege a amostra experimental."],["UM NOVO AMANHECER","Após derrotar o último infectado, os irmãos recuperam a amostra. Ainda há muito a fazer, mas a humanidade finalmente tem uma chance." ]],reward:"AMOSTRA DA CURA RECUPERADA",rewardDetail:"A cura foi encontrada. A jornada de Arthur e Jorgin chega ao seu primeiro grande desfecho."}
+ };
+ return data[n]||data[1];
+};
+
+showPhaseCompleteMenu = function(n){
+ const c=phaseCutsceneData(n);const names=["","O ORFANATO","A CIDADE EM RUÍNAS","O REENCONTRO","LADO A LADO","A CURA"];
+ const cards=campaignFiveStages.map((a,i)=>`<div class="stageTile ${i+1<=n?'completed':i+1<=maxUnlockedStage?'unlocked':'locked'}"><span class="stageNumber">${a[0]}</span><b>${a[1]}</b><small>${i+1<=n?'CONCLUÍDA':i+1<=maxUnlockedStage?'DESBLOQUEADA':'BLOQUEADA'}</small></div>`).join("");
+ const reward=`<div style="margin:14px auto;padding:13px;border:1px solid #b99a5c;background:#29251c;max-width:480px"><div style="font:11px Arial;letter-spacing:2px;color:#d9c17e">RECOMPENSA DA FASE</div><h3 style="color:#f0d28b;margin:8px 0">${c.reward}</h3><p class="stageIntro">${c.rewardDetail}</p></div>`;
+ showScreen(`FASE ${n} CONCLUÍDA — ${names[n]}`,`${reward}<div class="stageGrid">${cards}</div><p>Progresso salvo automaticamente.</p>`,`<button onclick="continueAfterPhase(${n})">${n===5?'VER FINAL':'CONTINUAR'}</button><button onclick="saveHereAndExit()">SALVAR AQUI</button>`);
+};
+
+showPhaseCutscene = function(n,page=0){
+ const c=phaseCutsceneData(n),entry=c.pages[Math.min(page,c.pages.length-1)];
+ pendingPhase=n;levelStage=n;maxUnlockedStage=Math.max(maxUnlockedStage,Math.min(5,n+1));state="phasecutscene";saveGame();
+ const isSword=n===1&&page===1;
+ const art=`<div style="margin:12px auto;padding:20px;max-width:540px;border:1px solid #b99a5b;background:radial-gradient(ellipse at 50% 65%,${isSword?'#80642c':'#26343d'},#0c1118 72%);color:#e8dfc9;text-align:center">
+ <div style="font:11px Arial;letter-spacing:3px;color:#cdb77e">REGISTRO DA JORNADA · FASE ${n}/5</div>
+ ${isSword?'<div style="height:150px;display:flex;align-items:center;justify-content:center"><div style="font-size:92px;filter:drop-shadow(0 0 18px #f4d77b)">⚔️</div></div>':'<div style="height:18px"></div>'}
+ <h3 style="font:22px Georgia;color:#e8c77c;margin:12px 0">${entry[0]}</h3><p class="stageIntro">${entry[1]}</p>
+ <div style="height:3px;background:#3b4650;margin:16px 0"><div style="height:3px;width:${(page+1)/c.pages.length*100}%;background:#d6b66e"></div></div>
+ <small style="color:#c9b987">CENA ${page+1} DE ${c.pages.length}</small></div>`;
+ const next=page+1<c.pages.length?`<button onclick="showPhaseCutscene(${n},${page+1})">PRÓXIMA CENA</button>`:`<button onclick="showPhaseCompleteMenu(${n})">VER RECOMPENSA</button>`;
+ showScreen(c.title,art,next);
+};
+
+beginPart2 = function(){
+ secondPart=true;levelStage=2;maxUnlockedStage=Math.max(2,maxUnlockedStage);compositeBossDefeated=false;cureCarrierSpawned=false;cureFound=false;
+ brother=null;bjorn={x:190,y:360,rescued:true};hordeKills=0;waveNumber=1;waveBanner=110;bossStage=0;boss=null;bossShots=[];crate=null;zombies=[];kills=0;part2Timer=0;
+ player.hp=Math.min(player.maxHp,player.hp+25);player.potions=Math.min(5,player.potions+1);
+ state="playing";spawnZombies(7);ui.message.textContent="FASE 2 — CIDADE EM RUÍNAS: ajude Bjorn, sobreviva e derrote 8 infectados para alcançar a fortaleza.";
+ updateHud();saveGame();
+};
+
+startPart2Boss = function(stage){
+ const cfg=difficultySettings[difficulty],isFinal=stage===2;
+ bossStage=stage;
+ const inFortress=levelStage===3;
+ const name=inFortress?"LORDE RAGNAR":(isFinal?"O REI DOS INFECTADOS":"O CARRASCO");
+ const hp=Math.round(cfg.bossHp*(inFortress?2.0:(isFinal?2.65:1.65)));
+ boss={x:790,y:300,hp,maxHp:hp,speed:cfg.bossSpeed*(inFortress?1.12:(isFinal?1.28:.92)),cool:0,flash:0,rangedCooldown:isFinal?72:145,rangedWindup:0,phase:1,name,composite:false,superZombie:isFinal,hitsLeft:0,releasedCount:0};
+ ui.message.textContent=inFortress?"LORDE RAGNAR apareceu! Derrote-o para encontrar Jorgin.":`${name} entrou na batalha!`;
+ tone(isFinal?42:74,.9,"sawtooth",.06);burst(boss.x,boss.y,isFinal?"#79a34e":"#b88b62");
+};
+
+beginSuperBossTransformation = function(){
+ hideScreen();state="playing";levelStage=4;bossShots=[];boss=null;startPart2Boss(2);waveBanner=100;
+ ui.message.textContent="O segundo chefe sofreu uma mutação. O REI DOS INFECTADOS despertou!";
+ saveGame();updateHud();
+};
+
+continueAfterPhase = function(n){
+ pendingPhase=0;hideScreen();
+ if(n===1){beginPart2();return;}
+ if(n===2){
+  levelStage=3;maxUnlockedStage=3;brother=null;boss=null;bossShots=[];crate=null;zombies=[];hordeKills=8;bossStage=1;startPart2Boss(1);state="playing";ui.message.textContent="FASE 3 — FORTALEZA: encontre Lorde Ragnar e resgate Jorgin.";saveGame();return;
+ }
+ if(n===3){
+  levelStage=4;maxUnlockedStage=4;secondPart=true;brother={x:player.x-55,y:player.y+20,cool:0};boss=null;bossStage=0;hordeKills=0;compositeBossDefeated=false;zombies=[];crate=null;player.x=480;player.y=450;spawnZombies(8);state="playing";ui.message.textContent="FASE 4 — LADO A LADO: Arthur e Jorgin precisam derrotar a horda antes dos dois chefes.";saveGame();updateHud();return;
+ }
+ if(n===4){
+  levelStage=5;maxUnlockedStage=5;cureCarrierSpawned=true;compositeBossDefeated=true;boss=null;bossShots=[];player.x=480;player.y=470;if(brother){brother.x=420;brother.y=470;}
+  zombies=[{x:730,y:285,hp:180,maxHp:180,speed:.42*difficultySettings[difficulty].enemySpeed,cool:0,flash:0,type:"carrier"}];
+  state="playing";ui.message.textContent="FASE 5 — A CURA: derrote o infectado especial e recupere a amostra.";saveGame();updateHud();return;
+ }
+ if(n===5){hideScreen();state="cureending";return;}
+};
+
+interact = function(){
+ if(state!=="playing"||!crate)return;
+ if(dist(player,crate)<95){
+  crate.opened=true;crate=null;brother={x:player.x-38,y:player.y+20,cool:0};
+  ui.message.textContent="JORGIN RESGATADO! Arthur e Jorgin finalmente estão juntos.";
+  showPhaseComplete(3);
+ }
+};
+
+advanceScene = function(){
+ if(state==="cinematic"){scene++;dialogueFrame=0;if(scene>=4)startGame();}
+ else if(state==="reunion"){endingPage++;dialogueFrame=0;if(endingPage>1){continueAfterPhase(3);}}
+ else if(state==="part2intro"){dialogueFrame=0;beginPart2();}
+ else if(state==="part2ending"){state="finished";showScreen("OS IRMÃOS UNIDOS","Arthur e Jorgin sobreviveram à horda e derrotaram os dois chefes. A busca pela cura continua.",'<button onclick="showMainMenu()">MENU PRINCIPAL</button><button onclick="showDifficulty()">NOVA JORNADA</button>');}
+ else if(state==="cureending"){state="finished";showScreen("A HUMANIDADE TEM UMA CHANCE","Arthur e Jorgin recuperaram a amostra da cura. Depois de tantas perdas, finalmente existe esperança para os sobreviventes.",'<button onclick="showMainMenu()">MENU PRINCIPAL</button><button onclick="showDifficulty()">NOVA JORNADA</button>');}
+};
+
+const __updateFiveStageOriginal=update;
+update=function(){
+ __updateFiveStageOriginal();
+ if(state!=="playing")return;
+ if(levelStage===4&&secondPart&&!boss&&!compositeBossDefeated&&hordeKills>=8&&bossStage===0){
+  startPart2Boss(1);ui.message.textContent="A horda recuou, mas O CARRASCO surgiu!";saveGame();
+ }
+};
+
+const __drawGameWithBjorn=drawGame;
+drawGame=function(){__drawGameWithBjorn();if(levelStage===2&&bjorn){drawPerson(bjorn.x,bjorn.y,"bjorn",1.05);text("BJORN",bjorn.x,bjorn.y-30,11,"#d9d5ad");}};
+const __drawCinematicOld=drawCinematic;
+const __drawPersonOld=drawPerson;
+drawReunion = function(){
+ rect(0,0,W,H,"#171b29");for(let i=0;i<35;i++){ctx.fillStyle="rgba(210,190,130,.5)";ctx.fillRect((i*97)%W,(i*53)%H,2,2);}
+ text("O FIM DE UMA LONGA BUSCA",480,100,31,"#e8c77c");
+ drawPerson(405,315,"arthur",2);drawPerson(555,315,"jorgin",2);
+ if(endingPage===0)panel("A CAIXA SE ABRE",["Arthur rompe as cordas e abre a velha caixa.","Lá dentro está Jorgin, assustado, mas vivo.","Arthur: 'Eu prometi que encontraria você.'"]);
+ else panel("IRMÃOS REUNIDOS",["Jorgin: 'Eu sabia que você viria, Arthur.'","Os irmãos se abraçam. Depois de tantos anos, finalmente estão juntos.","Ao longe, uma nova horda se aproxima. Desta vez, eles lutarão lado a lado."],"PRESSIONE ENTER PARA CONTINUAR");
+};
+
+showLevelSelect = function(){
+ if(state==="playing"){settingsReturnState="playing";state="paused";}
+ const cards=campaignFiveStages.map((a,i)=>{const n=i+1,unlocked=n<=maxUnlockedStage,done=n<=pendingPhase||n<levelStage||(n===5&&cureFound);return `<button class="stageTile ${unlocked?'unlocked':'locked'} ${done?'completed':''}" ${unlocked?`onclick="selectStageInfo(${n})"`:'disabled'}><span class="stageNumber">${a[0]}</span><b>${a[1]}</b><small>${done?'CONCLUÍDA':unlocked?(n===levelStage?'EM ANDAMENTO':'DESBLOQUEADA'):'BLOQUEADA'}</small><i style="--tile:${a[3]}"></i></button>`;}).join("");
+ showScreen("SELEÇÃO DE FASES",`<p class="stageIntro">Cinco etapas da jornada de Arthur e Jorgin. Encontre seu irmão na terceira fase, lute ao lado dele na quarta e busque a cura na quinta.</p><div class="stageGrid">${cards}</div><p class="stageFoot">PROGRESSO: ${Math.min(5,Math.max(1,maxUnlockedStage))}/5 fases desbloqueadas</p>`,`<button onclick="resumeGame()">VOLTAR</button><button onclick="showStoryJournal()">DIÁRIO</button>`);
+};
+selectStageInfo = function(n){
+ const a=campaignFiveStages[n-1];if(!a)return showLevelSelect();
+ const savedStartPhase=pendingPhase>0?Math.min(5,pendingPhase+1):levelStage;
+ const canStart=n===savedStartPhase;
+ const action=pendingPhase>0?`continueAfterPhase(${pendingPhase})`:'resumeSavedPhase()';
+ showScreen(`FASE ${n} — ${a[1]}`,`<p>${a[2]}</p><p>${canStart?'PONTO DE SALVAMENTO':n<savedStartPhase?'FASE JÁ CONCLUÍDA':'FASE DESBLOQUEADA'}</p>`,`<button onclick="showLevelSelect()">VOLTAR</button><button ${canStart?'':'disabled'} onclick="${action}">${pendingPhase>0?'COMEÇAR PRÓXIMA FASE':'RETOMAR FASE'}</button>`);
+};
+showHelp = function(){
+ showScreen("COMO JOGAR",`<p>PC: WASD/setas movem, clique esquerdo ou ESPAÇO ataca, clique direito/SHIFT defende, C esquiva, Q usa poção, F habilidade especial, E interage e ESC pausa.</p><p>Celular: analógico virtual e botões sobre o cenário. Use o aparelho na horizontal para ter mais espaço.</p><h3>ATRIBUTOS E COMBATE</h3><div class="inventoryStats"><b>Arthur</b>: vida inicial 140 (Fácil), 100 (Normal), 85 (Difícil); velocidade 3,25 px/quadro. <b>Jorgin</b>: aliado automático, golpe de 32 de dano a cada 48 quadros; acompanha Arthur e prioriza inimigos próximos.</div><div class="inventoryStats"><b>Zumbi comum</b>: 40 HP, velocidade 0,34–0,58 × dificuldade, dano 5/7/10. <b>Corredor</b>: 40 HP, 0,62–0,82 × dificuldade (avanço 12% maior), dano 5/7/10. <b>Brutamontes</b>: 86 HP, 0,22–0,34 × dificuldade, dano 8/11/16. <b>Flanqueador</b>: 48 HP, 0,38–0,52 × dificuldade, dano 5/7/10. <b>Infectado especial</b>: 180 HP, 0,42 × dificuldade, dano 5/7/10. <b>Chefes</b>: vida variável por dificuldade; golpe corpo a corpo causa 10/14/20 e projétil 7–18 conforme fase e dificuldade.</div><p>Durante as cenas, pressione ENTER ou toque para avançar. O progresso é salvo automaticamente.</p>`,`<button onclick="showCredits()">CRÉDITOS</button><button onclick="showMainMenu()">VOLTAR</button>`);
+};
+
+/* HUD móvel: joystick à esquerda, ataque principal destacado e ações agrupadas à direita. */
+const mobilePolish=document.createElement("style");
+mobilePolish.textContent=`
+@media (pointer:coarse),(max-width:700px){
+ #gameWrap{overflow:visible}
+ #touchControls{inset:0;align-items:flex-end;padding:0 12px max(12px,env(safe-area-inset-bottom));gap:10px}
+ #stickArea{width:clamp(88px,17vw,126px);height:clamp(88px,17vw,126px);flex-basis:clamp(88px,17vw,126px);filter:drop-shadow(0 4px 7px #0009)}
+ #stickBase{inset:3px;border:2px solid #e2c77f;background:rgba(12,20,27,.68);box-shadow:inset 0 0 15px #0008}
+ #stickKnob{width:43%;height:43%;background:linear-gradient(145deg,#e2c77f,#8e6d3e);border:2px solid #fff0c0;box-shadow:0 3px 8px #0009}
+ #touchActions{display:grid;grid-template-columns:repeat(3,clamp(48px,7vw,72px));grid-template-rows:repeat(3,clamp(38px,6.5vh,52px));gap:7px;align-items:end}
+ #touchActions button{min-width:0;min-height:42px;border-radius:13px;border:1px solid #d8bd7b;background:linear-gradient(160deg,rgba(68,84,99,.94),rgba(20,31,42,.96));box-shadow:0 4px 0 #090e14,inset 0 1px #ffffff40;font-size:clamp(9px,1.55vw,12px);font-weight:800;letter-spacing:.2px;backdrop-filter:blur(5px)}
+ #touchAttack{grid-column:3;grid-row:1 / span 3;min-height:clamp(116px,20vh,166px)!important;border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#c8a86b,#72502d 75%)!important;border:2px solid #f3d99b!important;font-size:12px!important;box-shadow:0 5px 0 #291b12,0 0 15px #e0b86a55!important}
+ #touchDefend{grid-column:1;grid-row:1}
+ #touchDodge{grid-column:2;grid-row:1}
+ #touchPotion{grid-column:1;grid-row:2}
+ #touchAbility{grid-column:2;grid-row:2}
+ #touchInteract{display:block;grid-column:1 / span 2;grid-row:3}
+ #questHud{max-width:43%;font-size:9px;line-height:1.3}
+}
+@media (pointer:coarse) and (orientation:portrait){#orientationNotice{display:flex}}
+`;
+document.head.appendChild(mobilePolish);
+
+/* Tabela detalhada de atributos: valores base do modo Normal; Fácil/Difícil aplicam multiplicadores. */
+const combatReference=document.createElement("div");
+combatReference.id="combatReference";
+combatReference.style.cssText="display:none";
+combatReference.innerHTML="<b>REFERÊNCIA DE COMBATE</b><p>Arthur: 100 HP no Normal · 3,25 px/quadro. Jorgin: aliado automático · 32 de dano por golpe · intervalo de 48 quadros.</p><p>Zumbi comum: 40 HP · 0,34–0,58 velocidade · 7 dano. Corredor: 40 HP · 0,62–0,82 velocidade (12% de avanço extra) · 7 dano. Brutamontes: 86 HP · 0,22–0,34 velocidade · 11 dano. Flanqueador: 48 HP · 0,38–0,52 velocidade · 7 dano. Infectado especial: 180 HP · 0,42 velocidade · 7 dano.</p><p>Chefes: HP baseado na dificuldade (Lorde Ragnar = 2× HP-base do chefe; Carrasco = 1,65×; Rei Infectado = 2,65×). Golpe pesado: 14 dano no Normal. Projétil: 10–12 dano no Normal, conforme fase.</p>";
+document.body.appendChild(combatReference);
+
+
+/* Acabamento dos sprites: sombra de contato, contorno de luz e detalhes da armadura. */
+const __drawPersonOriginal=drawPerson;
+drawPerson=function(x,y,kind="arthur",scale=1){
+ ctx.save();
+ ctx.globalAlpha=.34;ctx.fillStyle="#080b0d";ctx.beginPath();ctx.ellipse(x,y+20*scale,15*scale,5*scale,0,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ __drawPersonOriginal(x,y,kind,scale);
+ if(kind==="arthur"||kind==="jorgin"){
+  ctx.save();ctx.globalAlpha=kind==="arthur"?.22:.16;ctx.strokeStyle=kind==="arthur"?"#e7c77c":"#8ed9ef";ctx.lineWidth=2*scale;
+  ctx.beginPath();ctx.ellipse(x,y-3*scale,13*scale,25*scale,0,Math.PI,Math.PI*2);ctx.stroke();
+  if(kind==="arthur"&&weaponUnlocked){ctx.globalAlpha=.28;ctx.fillStyle="#f1d58b";ctx.fillRect(x-10*scale,y-28*scale,20*scale,2*scale);}
+  ctx.restore();
+ }
+};
+
+/* Atualiza textos de missão e HUD para cinco fases sem alterar as entradas de teclado/toque. */
+const __hudFive=updateHud;
+updateHud=function(){
+ __hudFive();
+ const w=document.getElementById("waveHud");
+ if(w){const labels={1:"FASE 1/5 · ORFANATO",2:"FASE 2/5 · CIDADE",3:"FASE 3/5 · RAGNAR",4:"FASE 4/5 · IRMÃOS",5:"FASE 5/5 · CURA"};w.textContent=labels[levelStage]||"THE LAST LIGHT";}
+ const k=document.getElementById("kills");
+ if(k)k.textContent=levelStage===2||levelStage===4?`Horda: ${hordeKills}/8`:`Zumbis: ${kills}/10`;
+};
 
 loadPlatformSettings();loadAudioSettings();showMainMenu();loop();
 </script>
