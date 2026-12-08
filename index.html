@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>THE LAST LIGHT — O Reencontro</title>
+<title>The Last Light — Introdução Cinematográfica</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26313a 0%,#10131a 70%);color:#eee;font-family:Georgia,serif;text-align:center}
 h1{color:#e3c77d;letter-spacing:5px;margin:16px 8px 8px;font-size:clamp(22px,4vw,34px)}
@@ -1846,6 +1846,166 @@ const __updateWithMobileCutsceneVisibility=update;
 update=function(){
  __updateWithMobileCutsceneVisibility();
  syncMobileCutsceneControls();
+};
+
+
+/* Painel JORNADA sincronizado com a campanha atual de cinco fases. */
+storyInfo=function(){
+ const stage=Number(levelStage)||1;
+ if(state==="finished"||cureFound)
+  return ["FASE 5/5 — A CURA","A amostra foi recuperada. A esperança de encontrar uma cura agora pode alcançar os sobreviventes."];
+ if(stage===1){
+  return ["FASE 1/5 — O ORFANATO",
+   weaponUnlocked
+    ?"A espada foi conquistada. Abra caminho para fora do orfanato e sobreviva à invasão."
+    :`Sobreviva ao ataque e derrote zumbis para conseguir a espada: ${Math.min(kills,10)}/10.`];
+ }
+ if(stage===2){
+  return ["FASE 2/5 — A CIDADE EM RUÍNAS",
+   bjorn&&bjorn.rescued
+    ?"Bjorn foi resgatado. Atravesse a cidade em ruínas e siga os rastros que levam à fortaleza."
+    :"Atravesse a cidade tomada pelos infectados, ajude Bjorn e encontre uma rota segura até a fortaleza."];
+ }
+ if(stage===3){
+  return ["FASE 3/5 — A FORTALEZA DE RAGNAR",
+   crate
+    ?"Lorde Ragnar foi derrotado. Aproxime-se da caixa e pressione USAR (celular) ou E (PC) para libertar Jorgin."
+    :boss
+     ?`Enfrente Lorde Ragnar e sobreviva à batalha. Vida do chefe: ${Math.max(0,Math.ceil(boss.hp))}/${boss.maxHp||"?"}.`
+     :"Explore a fortaleza, encontre Lorde Ragnar e descubra onde Jorgin está sendo mantido."];
+ }
+ if(stage===4){
+  if(boss)
+   return ["FASE 4/5 — OS IRMÃOS UNIDOS",`Arthur e Jorgin lutam lado a lado. Derrote ${boss.name||"o chefe"} e conclua a batalha dos irmãos.`];
+  if(bossStage>=1)
+   return ["FASE 4/5 — OS IRMÃOS UNIDOS","A horda foi vencida. Derrote os dois chefes para abrir caminho até o laboratório."];
+  return ["FASE 4/5 — OS IRMÃOS UNIDOS",`Proteja Arthur e Jorgin, derrote a horda e sobreviva ao ataque: ${Math.min(hordeKills,8)}/8.`];
+ }
+ if(stage>=5){
+  return ["FASE 5/5 — O LABORATÓRIO DA CURA",
+   cureCarrierSpawned
+    ?"Enfrente o infectado especial e recupere a amostra da cura."
+    :"Explore o laboratório, encontre o infectado especial e recupere a amostra que pode salvar os sobreviventes."];
+ }
+ return ["THE LAST LIGHT","Continue a jornada."];
+};
+updateQuestHud=function(){
+ const panel=document.getElementById("questHud");
+ const chapter=document.getElementById("questChapter");
+ const objective=document.getElementById("questObjective");
+ if(!panel||!chapter||!objective)return;
+ const [title,description]=storyInfo();
+ chapter.textContent=title;
+ objective.textContent=description;
+ panel.style.display=["playing","paused"].includes(state)?"block":"none";
+};
+
+/* === INTRO CINEMATOGRÁFICA REFEITA — THE LAST LIGHT === */
+function cinematicBackdrop(top,bottom){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+function cinematicWindow(x,y,w,h,night=false){
+ rect(x,y,w,h,'#493c34');rect(x+8,y+8,w-16,h-16,night?'#182332':'#82939a');
+ rect(x+w/2-3,y+8,6,h-16,'#3b302b');rect(x+8,y+h/2-3,w-16,6,'#3b302b');
+}
+function cinematicDialogue(title,lines,hint='TOQUE NA TELA OU PRESSIONE ENTER'){
+ const full=lines.join('   ');dialogueFrame=Math.min(full.length,dialogueFrame+1.05);
+ rect(28,390,904,178,'rgba(7,12,20,.94)');ctx.strokeStyle='#d9bd7b';ctx.lineWidth=3;ctx.strokeRect(28,390,904,178);
+ rect(48,374,270,30,'#28394a');ctx.strokeStyle='#a98d58';ctx.lineWidth=1;ctx.strokeRect(48,374,270,30);
+ text(title,62,395,15,'#f3dca8','left');
+ const shown=full.slice(0,Math.floor(dialogueFrame));
+ const words=shown.split(' ');let line='',yy=440;ctx.textAlign='left';ctx.font='20px Georgia';ctx.fillStyle='#f0eee8';
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>830){ctx.fillText(line,58,yy);yy+=29;line=word;}else line=test;}
+ if(line&&yy<548)ctx.fillText(line,58,yy);
+ ctx.textAlign='center';text(hint,480,553,11,'#c9b987');
+}
+function drawCinematic(){
+ levelStage=1;const s=scene;
+ if(s===0){
+  cinematicBackdrop('#e8b878','#55483c');
+  rect(0,0,W,320,'#e7b978');rect(0,320,W,70,'#866348');rect(0,390,W,210,'#59483b');
+  // sala acolhedora
+  rect(75,95,810,295,'#a77d56');rect(95,115,770,275,'#d2b184');
+  cinematicWindow(145,145,170,125,false);cinematicWindow(645,145,170,125,false);
+  rect(340,275,280,82,'#72503b');rect(360,250,240,38,'#a77d55');rect(390,292,180,14,'#d6b47d');
+  drawPerson(390,335,'arthur',1.35);drawPerson(560,340,'jorgin',1.12);
+  drawPerson(290,345,'bjorn',1.0);drawPerson(670,345,'bjorn',1.0);
+  text('VALedouro · 2025',480,62,25,'#fff0c9');
+  cinematicDialogue('UMA FAMÍLIA FELIZ',['Arthur tinha apenas dez anos. Em casa, os dias eram cheios de brincadeiras e pequenas promessas.','Jorgin: “Quando eu crescer, vou ser forte igual você!”','Arthur: “E eu sempre vou proteger você!”']);
+ }else if(s===1){
+  cinematicBackdrop('#171e2b','#090d15');
+  // estrada chuvosa, faróis e carro distante
+  for(let i=0;i<18;i++){ctx.strokeStyle='rgba(174,198,218,.32)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo((i*71)%W,0);ctx.lineTo((i*71)%W-42,270);ctx.stroke();}
+  rect(0,300,W,300,'#242b32');rect(0,430,W,170,'#171d24');
+  ctx.fillStyle='#10151b';ctx.beginPath();ctx.moveTo(350,310);ctx.lineTo(610,310);ctx.lineTo(850,600);ctx.lineTo(100,600);ctx.closePath();ctx.fill();
+  rect(365,325,230,82,'#303c49');rect(395,300,155,40,'#53616a');rect(380,380,48,18,'#f4d58b');rect(540,380,48,18,'#f4d58b');
+  ctx.globalAlpha=.35;ctx.fillStyle='#f6d58b';ctx.beginPath();ctx.arc(405,392,100,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(565,392,100,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  text('AGOSTO DE 2027',480,95,31,'#e5d6b8');
+  cinematicDialogue('A PERDA',['Numa noite chuvosa, um acidente tirou a vida dos pais dos irmãos.','Arthur e Jorgin foram levados para um orfanato. De repente, o mundo que conheciam desapareceu.','Arthur: “Eu estou aqui, Jorgin. Nós vamos ficar juntos.”']);
+ }else if(s===2){
+  cinematicBackdrop('#777064','#252a2c');rect(0,0,W,350,'#59534b');rect(0,350,W,250,'#383638');
+  for(let x=40;x<960;x+=180){rect(x,55,130,175,'#3c3530');rect(x+10,65,110,155,'#778080');rect(x+18,73,94,139,'#333d43');}
+  rect(160,320,650,18,'#5a4535');rect(195,338,580,55,'#7b6047');
+  drawPerson(430,335,'arthur',1.5);drawPerson(540,350,'jorgin',1.1);
+  ctx.save();ctx.translate(430,320);ctx.rotate(-.45);rect(0,-42,8,95,'#a77b4e');rect(2,-40,3,88,'#d1a16b');ctx.restore();
+  drawPerson(220,340,'zombie',.9);drawPerson(740,340,'zombie',.9);
+  text('OS ANOS NO ORFANATO',480,55,28,'#f0d5a6');
+  cinematicDialogue('A PROMESSA',['No orfanato, algumas crianças implicavam com Jorgin. Arthur sempre se colocava entre elas e o irmão.','Sem armas ou treinamento, Arthur começou a praticar com um cabo de vassoura.','Jorgin: “Por que você treina tanto?” Arthur: “Para nunca deixar que machuquem você.”']);
+ }else if(s===3){
+  cinematicBackdrop('#c07850','#252d35');rect(0,360,W,240,'#34383a');
+  for(let i=0;i<7;i++){const x=i*150-20;rect(x,160,112,205,'#343a3d');rect(x+14,178,82,168,'#202b32');rect(x+23,190,65,145,'#6b5550');}
+  rect(0,420,W,180,'#252b30');for(let i=0;i<8;i++){rect(i*135+20,440,72,18,'#5a5148');}
+  for(let i=0;i<5;i++)drawPerson(170+i*150,385+(i%2)*20,'zombie',.95);
+  text('FINAL DE 2029 · O SURTO',480,65,29,'#ffe0b4');
+  cinematicDialogue('O MUNDO CAIU',['No final de 2029, a infecção se espalhou pelo mundo. As ruas de Valedouro foram tomadas pelo caos.','Rádio: “Evitem sair de casa. As autoridades perderam o controle de várias regiões...”','Arthur fecha a janela e chama o irmão: “Jorgin, fique perto de mim. A qualquer custo.”']);
+ }else if(s===4){
+  cinematicBackdrop('#101722','#05080d');rect(0,0,W,360,'#1b2530');
+  for(let x=80;x<900;x+=180){rect(x,80,100,250,'#252b31');rect(x+12,95,76,225,'#111820');}
+  rect(0,345,W,255,'#34302d');
+  // silhuetas mascaradas aproximando-se
+  for(let i=0;i<4;i++){const x=230+i*165;rect(x-20,230,42,110,'#101317');ctx.fillStyle='#090c10';ctx.beginPath();ctx.arc(x,213,25,0,Math.PI*2);ctx.fill();rect(x-10,210,20,7,'#b3a18a');}
+  drawPerson(475,340,'arthur',1.25);drawPerson(570,345,'jorgin',1.0);
+  rect(70,220,110,130,'#080b0e');rect(82,232,86,105,'#1a2025');
+  text('FEVEREIRO DE 2030',480,55,28,'#e7d4ae');
+  cinematicDialogue('A INVASÃO',['Em fevereiro de 2030, uma facção invadiu o orfanato e começou a levar todas as crianças.','Arthur tentou alcançar Jorgin, mas os invasores os separaram. Sem outra saída, Arthur se escondeu em um buraco na parede.','Jorgin: “ARTHUR!” Arthur: “JORGIN! NÃO SOLTA MINHA MÃO!”']);
+ }else if(s===5){
+  cinematicBackdrop('#8b7458','#20252a');rect(0,0,W,360,'#514b43');rect(0,360,W,240,'#302e2b');
+  cinematicWindow(115,100,175,130,true);cinematicWindow(680,100,175,130,true);
+  rect(340,300,280,26,'#292725');rect(365,326,230,18,'#574331');
+  drawPerson(480,345,'arthur',1.6);ctx.save();ctx.translate(505,330);ctx.rotate(-.55);rect(0,-58,10,118,'#9d7651');rect(3,-55,3,110,'#d0a16c');ctx.restore();
+  for(let i=0;i<16;i++){ctx.fillStyle='rgba(228,207,163,.24)';ctx.fillRect((i*83)%W,(i*47)%350,3,3);}
+  text('DEPOIS DA INVASÃO',480,58,29,'#f0d8ad');
+  cinematicDialogue('A PROMESSA DE ARTHUR',['Quando os invasores partiram, Arthur saiu do esconderijo. O orfanato estava destruído e Jorgin havia desaparecido.','Ele encontrou uma viga de ferro caída e a ergueu como sua primeira arma de verdade.','Arthur: “Eu vou encontrar você, Jorgin. Não importa quanto tempo leve.”']);
+ }else{
+  cinematicBackdrop('#0b111b','#1e2930');
+  // título sobre cidade em ruínas ao amanhecer
+  rect(0,350,W,250,'#202a2d');for(let i=0;i<9;i++){const x=i*120;rect(x,220+(i%3)*35,85,170,'#172027');rect(x+12,235+(i%3)*35,60,145,'#354044');}
+  ctx.globalAlpha=.28;const glow=ctx.createRadialGradient(480,290,8,480,290,280);glow.addColorStop(0,'#e9c77e');glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(180,20,600,500);ctx.globalAlpha=1;
+  drawPerson(480,420,'arthur',1.9);
+  text('THE LAST LIGHT',480,145,48,'#e7c77c');text('A ÚLTIMA LUZ',480,183,18,'#e9dfc9');
+  cinematicDialogue('A JORNADA COMEÇA',['Uma promessa mantém Arthur de pé: encontrar seu irmão e descobrir o que aconteceu com as crianças levadas.','Agora é sua vez. Sobreviva ao ataque, derrote os infectados e encontre a espada escondida no orfanato.'],'TOQUE OU PRESSIONE ENTER PARA COMEÇAR');
+ }
+}
+advanceScene = function(){
+ if(state==='cinematic'){
+  // Primeiro toque completa o texto; o próximo avança para a próxima cena.
+  const fullDialogueLength = 320;
+  if(dialogueFrame < 12){ dialogueFrame = fullDialogueLength; return; }
+  scene++;
+  dialogueFrame=0;
+  if(scene>6) startGame(); // cenas 0 a 6: sete cenas completas
+ }else if(state==='reunion'){
+  endingPage++;dialogueFrame=0;
+  if(endingPage>1) continueAfterPhase(3);
+ }else if(state==='part2intro'){
+  dialogueFrame=0;beginPart2();
+ }else if(state==='part2ending'){
+  state='finished';
+  showScreen("OS IRMÃOS UNIDOS","Arthur e Jorgin sobreviveram à horda e derrotaram os dois chefes. A busca pela cura continua.",'<button onclick="showMainMenu()">MENU PRINCIPAL</button><button onclick="showDifficulty()">NOVA JORNADA</button>');
+ }else if(state==='cureending'){
+  state='finished';
+  showScreen("A HUMANIDADE TEM UMA CHANCE","Arthur e Jorgin recuperaram a amostra da cura. Depois de tantas perdas, finalmente existe esperança para os sobreviventes.",'<button onclick="showMainMenu()">MENU PRINCIPAL</button><button onclick="showDifficulty()">NOVA JORNADA</button>');
+ }
 };
 
 loadPlatformSettings();loadAudioSettings();showMainMenu();loop();
