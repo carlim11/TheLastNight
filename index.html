@@ -1798,6 +1798,30 @@ updateHud=function(){
  if(k)k.textContent=levelStage===2||levelStage===4?`Horda: ${hordeKills}/8`:`Zumbis: ${kills}/10`;
 };
 
+/* Oculta o HUD de toque enquanto uma cutscene, diálogo, menu ou pausa estiver ativo. */
+const mobileCutsceneStyle=document.createElement("style");
+mobileCutsceneStyle.textContent=`
+#touchControls.mobile-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .18s ease,visibility .18s ease}
+#touchControls{transition:opacity .18s ease,visibility .18s ease}
+`;
+document.head.appendChild(mobileCutsceneStyle);
+function syncMobileCutsceneControls(){
+ const controls=document.getElementById("touchControls");
+ if(!controls)return;
+ const screenEl=document.getElementById("screen");
+ const sceneIsActive=(state!=="playing")||(screenEl&&screenEl.classList.contains("visible"));
+ controls.classList.toggle("mobile-hidden",sceneIsActive);
+ if(sceneIsActive){
+  heldAttack=false;
+  if(typeof keys==="object"&&keys){keys.touchdefend=false;keys.up=false;keys.down=false;keys.left=false;keys.right=false;}
+ }
+}
+const __updateWithMobileCutsceneVisibility=update;
+update=function(){
+ __updateWithMobileCutsceneVisibility();
+ syncMobileCutsceneControls();
+};
+
 loadPlatformSettings();loadAudioSettings();showMainMenu();loop();
 </script>
 </body>
