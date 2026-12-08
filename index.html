@@ -36,11 +36,11 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none!important}
 #orientationNotice{display:none;position:fixed;inset:0;z-index:30;background:#10151df2;color:#f4e4bd;align-items:center;justify-content:center;padding:28px;font:18px Arial}
 #orientationNotice .noticeCard{max-width:420px;border:2px solid #b99a5b;border-radius:14px;padding:28px;background:#202a36}
 #orientationNotice .phone{font-size:54px;margin-bottom:12px}
-@media (pointer:coarse) and (orientation:portrait){#orientationNotice{display:flex}}
-@media (pointer:coarse) and (orientation:landscape){body{padding:4px 0 8px}h1{font-size:clamp(17px,3vh,24px);margin:3px}#hud{margin:4px auto;padding:5px;font-size:11px}#gameWrap{width:min(96vw,calc((100dvh - 160px)*1.6))}#touchControls{margin:4px auto;align-items:center}#stickArea{width:92px;height:92px;flex-basis:92px}#stickKnob{left:24px;top:24px;width:40px;height:40px}#touchActions{grid-template-columns:repeat(4,minmax(58px,1fr))}#touchActions button{padding:9px 5px;font-size:10px}#instructions{display:none}#message{min-height:18px;margin:3px auto;font-size:12px}}
+@media (pointer:coarse) and (hover:none) and (orientation:portrait){#orientationNotice{display:flex}}
+@media (pointer:coarse) and (hover:none) and (orientation:landscape){body{padding:4px 0 8px}h1{font-size:clamp(17px,3vh,24px);margin:3px}#hud{margin:4px auto;padding:5px;font-size:11px}#gameWrap{width:min(96vw,calc((100dvh - 160px)*1.6))}#touchControls{margin:4px auto;align-items:center}#stickArea{width:92px;height:92px;flex-basis:92px}#stickKnob{left:24px;top:24px;width:40px;height:40px}#touchActions{grid-template-columns:repeat(4,minmax(58px,1fr))}#touchActions button{padding:9px 5px;font-size:10px}#instructions{display:none}#message{min-height:18px;margin:3px auto;font-size:12px}}
 @media (max-height:500px) and (orientation:landscape){h1{display:none}#hud{margin:2px auto;padding:4px}#gameWrap{width:min(94vw,calc((100dvh - 120px)*1.6))}#touchControls{margin:2px auto}#stickArea{width:78px;height:78px;flex-basis:78px}#stickKnob{left:19px;top:19px;width:40px;height:40px}#extraControls{margin:2px auto}#extraControls button{padding:6px 10px;font-size:11px}}
 
-@media (pointer:coarse),(max-width:700px){
+@media (pointer:coarse) and (hover:none){
  body{padding-bottom:12px}#touchControls{display:flex}#instructions{font-size:12px}
  #hud{font-size:12px;padding:8px;gap:6px}
  #touchControls{width:min(960px,98vw);padding:0 4px}
@@ -67,7 +67,7 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none!important}
 
 
 /* Controles mobile sobrepostos ao cenário */
-@media (pointer:coarse), (max-width:700px) {
+@media (pointer:coarse) and (hover:none) {
   #gameWrap { position:relative; }
   #touchControls {
     display:flex;
@@ -117,11 +117,11 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none!important}
   }
   #screen { z-index:9; }
 }
-@media (pointer:coarse) and (orientation:landscape) {
+@media (pointer:coarse) and (hover:none) and (orientation:landscape) {
   #gameWrap { width:min(96vw, calc((100dvh - 105px)*1.6)); }
   #touchControls { padding-bottom:max(8px, env(safe-area-inset-bottom)); }
 }
-@media (pointer:coarse) and (max-height:500px) and (orientation:landscape) {
+@media (pointer:coarse) and (hover:none) and (max-height:500px) and (orientation:landscape) {
   #gameWrap { width:min(96vw, calc((100dvh - 82px)*1.6)); }
   #stickArea { width:clamp(72px, 14vh, 96px); height:clamp(72px, 14vh, 96px); flex-basis:clamp(72px, 14vh, 96px); }
   #touchActions { grid-template-columns:repeat(3,minmax(46px, min(6.5vw, 70px))); gap:5px; }
@@ -130,7 +130,7 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none!important}
 
 
 /* Ajustes finais de responsividade e acessibilidade */
-@media (pointer:coarse) and (orientation:landscape) { #hud{position:relative;z-index:10} #touchControls{z-index:7} #touchActions button{min-width:0} #message{font-size:clamp(10px,1.5vw,13px)} }
+@media (pointer:coarse) and (hover:none) and (orientation:landscape) { #hud{position:relative;z-index:10} #touchControls{z-index:7} #touchActions button{min-width:0} #message{font-size:clamp(10px,1.5vw,13px)} }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 
 /* MENU PRINCIPAL — apresentação inspirada em interfaces de jogos premium */
@@ -226,6 +226,16 @@ button:disabled{opacity:.42;cursor:not-allowed;transform:none!important}
 .stageTile.completed{border-color:#8fae88}
 .stageFoot{font:11px Arial;letter-spacing:1px;color:#c7b17d}
 @media(max-width:480px){.stageGrid{gap:7px}.stageTile{min-height:100px;padding:10px}}
+
+
+/* Separação rígida: controles virtuais apenas em celulares/tablets touch-first. */
+@media (pointer:fine), (hover:hover) {
+  #touchControls { display:none !important; }
+  #orientationNotice { display:none !important; }
+}
+@media (pointer:coarse) and (hover:none) {
+  #touchControls { display:flex; }
+}
 
 </style>
 </head>
@@ -1373,7 +1383,10 @@ document.getElementById("touchDefend").addEventListener("pointerdown",e=>{e.prev
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>document.getElementById("touchDefend").addEventListener(ev,()=>keys.touchdefend=false));
 const potionButton=document.getElementById("touchPotion"),interactButton=document.getElementById("touchInteract"),abilityButton=document.getElementById("touchAbility"),dodgeButton=document.getElementById("touchDodge");
 function bindTap(button,action){button.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();initAudio();action();});button.addEventListener("click",e=>{e.preventDefault();});}
-bindTap(potionButton,usePotion);bindTap(interactButton,interact);bindTap(abilityButton,specialAbility);bindTap(dodgeButton,dodge);
+bindTap(potionButton,usePotion);
+bindTap(interactButton,()=>{interact();});
+bindTap(abilityButton,specialAbility);
+bindTap(dodgeButton,dodge);
 for(const b of document.querySelectorAll("#touchControls button")){b.addEventListener("contextmenu",e=>e.preventDefault());}
 window.addEventListener("blur",()=>{heldAttack=false;mouse.down=false;keys.touchdefend=false;releaseStick();if(state==="playing")togglePause();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state==="playing")togglePause();});
@@ -1456,7 +1469,7 @@ enhancedStyle.textContent=`
 button{transition:filter .12s,transform .12s,border-color .12s}
 button:active{filter:brightness(1.18);transform:translateY(1px)}
 button:focus-visible{outline:3px solid #f6df9d;outline-offset:3px}
-@media(pointer:coarse){button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation } #touchControls button{user-select:none;-webkit-user-select:none}}
+@media(pointer:coarse) and (hover:none){button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation } #touchControls button{user-select:none;-webkit-user-select:none}}
 @media(max-width:700px){#extraControls button{font-size:11px;padding:8px 9px}#pauseButton{min-height:42px}#hud{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.screenCard{animation:none!important}button{transition:none!important}}
 `;
@@ -1689,11 +1702,24 @@ continueAfterPhase = function(n){
 };
 
 interact = function(){
- if(state!=="playing"||!crate)return;
- if(dist(player,crate)<95){
-  crate.opened=true;crate=null;brother={x:player.x-38,y:player.y+20,cool:0};
+ if(state!=="playing")return;
+ if(!crate){
+  ui.message.textContent="Não há nada para usar por perto.";
+  return;
+ }
+ const touchDevice=window.matchMedia("(pointer:coarse) and (hover:none)").matches;
+ const interactionRange=touchDevice?155:110;
+ const distanceToCrate=dist(player,crate);
+ if(distanceToCrate<=interactionRange){
+  crate.opened=true;
+  crate=null;
+  brother={x:player.x-38,y:player.y+20,cool:0};
   ui.message.textContent="JORGIN RESGATADO! Arthur e Jorgin finalmente estão juntos.";
   showPhaseComplete(3);
+ }else{
+  ui.message.textContent=touchDevice
+   ?"Chegue um pouco mais perto da caixa e toque em USAR."
+   :"Chegue mais perto da caixa e pressione E.";
  }
 };
 
@@ -1745,7 +1771,7 @@ showHelp = function(){
 /* HUD móvel: joystick à esquerda, ataque principal destacado e ações agrupadas à direita. */
 const mobilePolish=document.createElement("style");
 mobilePolish.textContent=`
-@media (pointer:coarse),(max-width:700px){
+@media (pointer:coarse) and (hover:none){
  #gameWrap{overflow:visible}
  #touchControls{inset:0;align-items:flex-end;padding:0 12px max(12px,env(safe-area-inset-bottom));gap:10px}
  #stickArea{width:clamp(88px,17vw,126px);height:clamp(88px,17vw,126px);flex-basis:clamp(88px,17vw,126px);filter:drop-shadow(0 4px 7px #0009)}
@@ -1761,7 +1787,7 @@ mobilePolish.textContent=`
  #touchInteract{display:block;grid-column:1 / span 2;grid-row:3}
  #questHud{max-width:43%;font-size:9px;line-height:1.3}
 }
-@media (pointer:coarse) and (orientation:portrait){#orientationNotice{display:flex}}
+@media (pointer:coarse) and (hover:none) and (orientation:portrait){#orientationNotice{display:flex}}
 `;
 document.head.appendChild(mobilePolish);
 
